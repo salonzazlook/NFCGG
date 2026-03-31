@@ -1,154 +1,250 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>M room Barber</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driss FX Gold - Trading Academy</title>
+    <style>
+        /* CSS: L-Alwan w D-Design */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #121212; 
+            color: #ffffff; 
+        }
+        
+        header { 
+            background-color: #000; 
+            padding: 20px; 
+            text-align: center; 
+            border-bottom: 2px solid #ffd700; 
+        }
+        
+        header h1 { 
+            margin: 0; 
+            color: #ffd700; 
+            font-size: 2.8em; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+        .hero { 
+            text-align: center; 
+            padding: 100px 20px; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80') center/cover; 
+        }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
+        .hero h2 { 
+            font-size: 3.5em; 
+            color: #ffd700; 
+            margin-bottom: 15px; 
+        }
 
-    body {
-      background: #0f0f0f;
-      color: white;
-    }
+        .hero p { 
+            font-size: 1.3em; 
+            color: #ccc; 
+            margin-bottom: 40px; 
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-    header {
-      height: 100vh;
-      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
-      url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438') center/cover;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
+        .pricing-section { 
+            padding: 80px 20px; 
+            text-align: center; 
+        }
 
-    header h1 {
-      font-size: 50px;
-      color: gold;
-    }
+        .pricing-section h2 { 
+            color: #ffffff; 
+            font-size: 2.5em; 
+            margin-bottom: 50px; 
+        }
 
-    header p {
-      margin-top: 15px;
-      font-size: 18px;
-      color: #ccc;
-    }
+        .pricing-section h2 span {
+            color: #ffd700;
+        }
 
-    .btn {
-      margin-top: 20px;
-      display: inline-block;
-      padding: 12px 25px;
-      background: gold;
-      color: black;
-      text-decoration: none;
-      border-radius: 30px;
-      font-weight: bold;
-      transition: 0.3s;
-    }
+        .pricing-cards { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            flex-wrap: wrap; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    .btn:hover {
-      background: white;
-    }
+        .card { 
+            background-color: #1e1e1e; 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 40px 20px; 
+            width: 320px; 
+            transition: transform 0.3s ease, border-color 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
 
-    section {
-      padding: 60px 20px;
-      text-align: center;
-    }
+        .card:hover { 
+            transform: translateY(-10px); 
+            border-color: #ffd700; 
+        }
 
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-      gap: 20px;
-      margin-top: 40px;
-    }
+        .card h3 { 
+            color: #fff; 
+            font-size: 2em; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
 
-    .card {
-      background: #1a1a1a;
-      padding: 25px;
-      border-radius: 15px;
-      transition: 0.3s;
-    }
+        .card .price { 
+            color: #ffd700; 
+            font-size: 3em; 
+            font-weight: bold; 
+            margin-bottom: 5px; 
+        }
 
-    .card:hover {
-      transform: translateY(-10px);
-      background: #222;
-    }
+        .card .duration { 
+            font-size: 1.2em; 
+            color: #aaa; 
+            text-transform: uppercase; 
+            margin-bottom: 25px;
+        }
 
-    .card h3 {
-      color: gold;
-      margin-bottom: 10px;
-    }
+        .card ul { 
+            list-style: none; 
+            padding: 0; 
+            margin-bottom: 40px; 
+            color: #ccc; 
+            text-align: left;
+        }
 
-    footer {
-      background: black;
-      padding: 30px;
-      text-align: center;
-    }
+        .card ul li { 
+            margin-bottom: 15px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid #333; 
+        }
 
-    .contact {
-      font-size: 20px;
-      margin-top: 15px;
-      color: gold;
-    }
-  </style>
+        .card ul li::before {
+            content: '✔️';
+            margin-right: 10px;
+            color: #ffd700;
+        }
+
+        .btn { 
+            display: inline-block; 
+            background-color: #ffd700; 
+            color: #000; 
+            padding: 15px 40px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            font-size: 1.2em; 
+            transition: background 0.3s, transform 0.2s; 
+            width: 80%;
+            box-sizing: border-box;
+        }
+
+        .btn:hover { 
+            background-color: #e6c200; 
+            transform: scale(1.05);
+        }
+
+        /* Pack VIP Highlight */
+        .card.vip { 
+            border: 2px solid #ffd700; 
+            transform: scale(1.05); 
+            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+        }
+
+        .card.vip:hover { 
+            transform: scale(1.05) translateY(-10px); 
+        }
+
+        .card.vip .badge { 
+            background-color: #ffd700; 
+            color: #000; 
+            padding: 8px 15px; 
+            border-radius: 20px; 
+            font-size: 0.9em; 
+            font-weight: bold; 
+            position: relative; 
+            top: -60px; 
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer { 
+            background-color: #000; 
+            text-align: center; 
+            padding: 30px; 
+            border-top: 1px solid #333; 
+            color: #666; 
+            margin-top: 50px;
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <div>
-    <h1>M room Barber</h1>
-    <p>Salon de coiffure premium au Maroc</p>
-    <a href="tel:+212629006432" class="btn">Réserver maintenant</a>
-  </div>
-</header>
+    <header>
+        <h1>Driss FX Gold</h1>
+    </header>
 
-<section>
-  <h2>Nos Services</h2>
-  <div class="services">
+    <section class="hero">
+        <h2>Dominez le Marché de l'Or</h2>
+        <p>Rejoignez Driss FX Gold w bda dir l'flouss m3a a7ssan les signaux w les stratégies dyal trading f l'or.</p>
+        <a href="#packs" class="btn">Chouf Les Packs Dyalna</a>
+    </section>
 
-    <div class="card">
-      <h3>Coupe moderne</h3>
-      <p>Style tendance avec finition parfaite</p>
-    </div>
+    <section id="packs" class="pricing-section">
+        <h2>Khtar <span>L-Pack</span> Li Ynasbak</h2>
+        
+        <div class="pricing-cards">
+            
+            <div class="card">
+                <h3>Mensuel</h3>
+                <div class="price">199 DH</div>
+                <div class="duration">(شهري)</div>
+                <ul>
+                    <li>Accès l'groupe VIP (Telegram/WhatsApp)</li>
+                    <li>Signaux de Trading Quotidiens</li>
+                    <li>Analyses du marché (Or)</li>
+                </ul>
+                <a href="https://wa.me/212600000000" class="btn">S'abonner</a> </div>
 
-    <div class="card">
-      <h3>Barbe</h3>
-      <p>Taille et soin professionnel</p>
-    </div>
+            <div class="card vip">
+                <div class="badge">Le Plus Populaire 🔥</div>
+                <h3>Pack VIP</h3>
+                <div class="price">1000 DH</div>
+                <div class="duration">1 An (سنة)</div>
+                <ul>
+                    <li>Kolchi f Pack Mensuel</li>
+                    <li>Formation Complète Trading</li>
+                    <li>Sessions Live chaque semaine</li>
+                    <li>Support prioritaire 24/7</li>
+                </ul>
+                <a href="https://wa.me/212600000000" class="btn">S'abonner</a>
+            </div>
 
-    <div class="card">
-      <h3>Dégradé</h3>
-      <p>Dégradé clean & précis</p>
-    </div>
+            <div class="card">
+                <h3>Diamond</h3>
+                <div class="price">3000 DH</div>
+                <div class="duration">À VIE (مدى الحياة)</div>
+                <ul>
+                    <li>Accès <b>À VIE</b> l'groupe VIP</li>
+                    <li>Mentorat privé m3a Driss</li>
+                    <li>Stratégies secrètes FX Gold</li>
+                    <li>Rencontres w Événements privés</li>
+                </ul>
+                <a href="https://wa.me/212600000000" class="btn">S'abonner</a>
+            </div>
 
-    <div class="card">
-      <h3>Soin cheveux</h3>
-      <p>Traitement et hydratation</p>
-    </div>
+        </div>
+    </section>
 
-  </div>
-</section>
-
-<section>
-  <h2>Contact</h2>
-  <p>Réservez votre rendez-vous dès maintenant</p>
-  <div class="contact">
-    📞 +212 629-006432
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 M room Barber - Tous droits réservés</p>
-</footer>
+    <footer>
+        <p>&copy; 2026 Driss FX Gold. Tous droits réservés. | Tradez avec responsabilité.</p>
+    </footer>
 
 </body>
 </html>
